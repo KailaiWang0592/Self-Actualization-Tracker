@@ -10,6 +10,11 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const supabaseEnv = {
+  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -17,7 +22,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.__SUPABASE_ENV__=${JSON.stringify(supabaseEnv)};`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
