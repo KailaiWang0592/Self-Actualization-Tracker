@@ -1,0 +1,710 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f0f0f;
+  --bg-card: #1a1a1a;
+  --text: #e8e8e8;
+  --text-muted: #888;
+  --accent: #4a9eff;
+  --accent-hover: #6eb3ff;
+  --border: #2a2a2a;
+  --success: #34c759;
+  --danger: #ff453a;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+}
+
+.app-header {
+  margin-bottom: 0.75rem;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* Scoring formula — minimal math-style block */
+.formula-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.formula-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.formula-eq {
+  font-variant-numeric: tabular-nums;
+}
+
+.formula-var {
+  white-space: nowrap;
+}
+
+.formula-var-sym {
+  font-weight: 600;
+  color: var(--accent);
+  font-style: italic;
+}
+
+.formula-var-label {
+  font-size: 0.75em;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 0.05em;
+}
+
+.formula-legend {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* ELO / Rank card with current rank image */
+.elo-rank-card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.elo-rank-current-img {
+  flex-shrink: 0;
+  width: 150px;
+  height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.elo-rank-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Methodology: rank gallery (all rank images) */
+.rank-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.rank-gallery-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.rank-gallery-img {
+  width: 150px;
+  height: 150px;
+  margin-bottom: 0.35rem;
+  flex-shrink: 0;
+}
+.rank-gallery-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.rank-gallery-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.8rem;
+}
+.rank-gallery-range {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.rank-gallery-flavor {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+  padding: 0.5rem 0.25rem;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tabs button:hover:not(.active) {
+  color: var(--text);
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.form-group input[type="date"] {
+  width: 100%;
+  padding: 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.stepper button:hover {
+  background: var(--border);
+}
+
+.stepper span {
+  min-width: 3.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.toggle-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.toggle-group button {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.toggle-group button.active {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.toggle-group button:hover:not(.active) {
+  color: var(--text);
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slider-row label {
+  margin-bottom: 0;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  height: 8px;
+  accent-color: var(--accent);
+}
+
+.slider-value {
+  min-width: 2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.btn-save {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  margin-top: 0.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background: var(--accent-hover);
+}
+
+.save-confirm {
+  margin-top: 0.75rem;
+  color: var(--success);
+  font-size: 0.9rem;
+}
+
+/* Data tab */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.card.full-width {
+  grid-column: 1 / -1;
+}
+
+.card h3 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.card .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.insight-card {
+  margin-bottom: 1.5rem;
+}
+
+.insight-card p {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.charts-section {
+  margin-bottom: 1.5rem;
+}
+
+.charts-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 560px) {
+  .charts-row-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-block .charts-title {
+  margin-top: 0;
+}
+
+.charts-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 1rem 0 0.5rem;
+}
+
+.charts-title:first-child {
+  margin-top: 0;
+}
+
+.chart-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.chart-wrap--pie {
+  padding: 0.75rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.btn-delete {
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.btn-delete:hover {
+  background: var(--danger);
+  color: var(--bg);
+}
+
+.data-notes-cell {
+  max-width: 200px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* Consistent content width for Data and Methodology */
+.view-content {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Methodology tab */
+.methodology-content {
+  max-width: 640px;
+}
+.methodology-h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1.25rem 0 0.5rem;
+}
+.methodology-h2:first-child {
+  margin-top: 0;
+}
+.methodology-p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+.methodology-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.methodology-list li {
+  margin-bottom: 0.5rem;
+}
+.methodology-list code {
+  background: var(--bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+.methodology-table {
+  font-size: 0.9rem;
+}
+.methodology-table th {
+  text-align: left;
+}
+.methodology-table td {
+  vertical-align: top;
+  padding: 0.5rem 0.75rem;
+}
+.methodology-table td:first-child {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+/* Editable sheet (Log tab) */
+.sheet-actions {
+  margin-bottom: 0.75rem;
+}
+
+.btn-add-row {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-add-row:hover {
+  background: var(--accent-hover);
+}
+
+.sheet-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-card);
+  width: 100%;
+}
+
+.sheet {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.sheet th,
+.sheet td {
+  padding: 0;
+  border: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+/* Spread columns (14: ..., Score, ELO, Delete) */
+.sheet th:nth-child(1),
+.sheet td:nth-child(1) { width: 8%; }
+.sheet th:nth-child(2),
+.sheet td:nth-child(2) { width: 6%; }
+.sheet th:nth-child(3),
+.sheet td:nth-child(3) { width: 6%; }
+.sheet th:nth-child(4),
+.sheet td:nth-child(4) { width: 6%; }
+.sheet th:nth-child(5),
+.sheet td:nth-child(5) { width: 6%; }
+.sheet th:nth-child(6),
+.sheet td:nth-child(6) { width: 5%; }
+.sheet th:nth-child(7),
+.sheet td:nth-child(7) { width: 5%; }
+.sheet th:nth-child(8),
+.sheet td:nth-child(8) { width: 5%; }
+.sheet th:nth-child(9),
+.sheet td:nth-child(9) { width: 7%; }
+.sheet th:nth-child(10),
+.sheet td:nth-child(10) { width: 6%; }
+.sheet th:nth-child(11),
+.sheet td:nth-child(11) { width: 6%; }
+.sheet th:nth-child(12),
+.sheet td:nth-child(12) { width: 5%; }
+.sheet th:nth-child(13),
+.sheet td:nth-child(13) { width: 5%; }
+.sheet th:nth-child(14),
+.sheet td:nth-child(14) { width: 8%; }
+
+.sheet-score {
+  text-align: right;
+  padding: 0.5rem 0.5rem !important;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.elo-change {
+  font-weight: 600;
+}
+.elo-change.elo-gain {
+  color: var(--success);
+}
+.elo-change.elo-loss {
+  color: var(--danger);
+}
+
+.sheet th {
+  background: var(--bg);
+  color: var(--text-muted);
+  font-weight: 500;
+  padding: 0.5rem 0.5rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sheet-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.5rem;
+  background: var(--bg-card);
+  border: none;
+  color: var(--text);
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.sheet-input:focus {
+  outline: none;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.sheet-input.sheet-num {
+  text-align: right;
+  width: 100%;
+  min-width: 0;
+}
+
+.sheet-input[type="date"] {
+  width: 100%;
+  min-width: 0;
+  cursor: text;
+}
+
+.sheet-select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.5rem 0.5rem;
+  background: var(--bg-card);
+  border: none;
+  color: var(--text);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.sheet-select:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.sheet-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 1rem !important;
+  text-align: center;
+}
+
+.sheet-hint {
+  margin-top: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+
+/* Notes row under each log entry */
+.sheet-notes-row td {
+  border-top: none !important;
+  vertical-align: top;
+  padding: 0.35rem 0.5rem !important;
+  background: var(--bg);
+}
+
+.sheet-notes-cell {
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-notes-input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: vertical;
+  display: block;
+}
+
+.sheet-notes-input::placeholder {
+  color: var(--text-muted);
+}
+
+.sheet-notes-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(74, 158, 255, 0.2);
+}
